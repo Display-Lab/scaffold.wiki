@@ -8,7 +8,8 @@ Now, we need to install poetry - a package manager for python. We can do this ea
 Your command line should show a helpful message series welcoming you to Poetry (see below). All set!
 ![image](https://github.com/Display-Lab/precision-feedback-pipeline/assets/133153871/93db07bc-8edc-4fc2-bd26-ed00f52650f0)
 
-Now, we need to download the codebase from github and store it locally. Make sure to install and extract the zip file in a filepath you can remember.
+Now, we need to download the codebase from github and store it locally. Make sure to install and extract the zip file in a filepath you can remember!
+
 Next, we need to get our directory in command line into that filepath. Use the cd command like so: `cd users\...\precision-feedback-pipeline-main`
 
 Next, enter `poetry install` in the command line and press enter.
