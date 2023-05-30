@@ -15,4 +15,11 @@ Next, we need to get our directory in command line into that filepath. Use the c
 Next, enter `poetry install` in the command line and press enter.
 Now we can use poetry. Enter the string `poetry run uvicorn main:app --reload`
 
+You should see something like this:
+![image](https://github.com/Display-Lab/precision-feedback-pipeline/assets/133153871/69a6b58d-eece-4a82-bcc0-6a767aacaf52)
+
+
+Now we can get into using postman. Download and install postman from their website.
+
+Next, send a POST request to the ip `127.0.0.1:8000/createprecisionfeedback/` NOTE: we also need to have details present in `input_message.json`[<sub>github</sub>](https://github.com/Display-Lab/precision-feedback-pipeline/blob/9377968b953fa480eb36a3a5b57577aa9557fd22/input_message.json) by using the postman app.
 -------
