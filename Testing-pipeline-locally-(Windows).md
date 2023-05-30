@@ -22,4 +22,3 @@ You should see something like this:
 Now we can get into using postman. Download and install postman from their website.
 
 Next, send a POST request to the ip `127.0.0.1:8000/createprecisionfeedback/` NOTE: we also need to have details present in `input_message.json`[<sub>github</sub>](https://github.com/Display-Lab/precision-feedback-pipeline/blob/9377968b953fa480eb36a3a5b57577aa9557fd22/input_message.json) by using the postman app.
--------
