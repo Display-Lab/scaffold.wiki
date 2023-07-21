@@ -1,9 +1,17 @@
-Welcome to the precision-feedback-pipeline wiki!
+# Welcome to the precision-feedback-pipeline wiki!
 
 If this is your first time, start with the [Workflow Wiki] to learn how to get your Postman set up to send post requests.
 
-If you are testing locally for the first time, check out the [local testing wiki]
-For Heroku testing, read through [this wiki]
-For Google Cloud testing, see [this wiki] - note that this is still in development!
+## Getting Started 
+If you are testing a certain instance for the first time, check out the wiki page appropriate to your platform and instance, though keep in mind these are still in development as we get more workflows documented.
+
+- For windows users, see [this page for local testing](https://github.com/Display-Lab/precision-feedback-pipeline/wiki/Local-Pipeline-Testing:-Windows-OS)
+- Mac users trying to test locally should check out [this page](bruh)
+
+- For Heroku testing, read through [this page](bruh)
+
+- For Google Cloud testing, see [this page](bruh) - note that this is still in development!
+
+***
 
 Happy bug hunting!
