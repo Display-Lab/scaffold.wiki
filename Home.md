@@ -6,7 +6,7 @@ Why use Postman this way? There are a couple huge benefits:
 - Separate collections organize your `POST` request by which platform they are sent to
   - This keeps you from documenting a bug on the wrong platform, and from changing the URLs by hand on a frequent basis
 - Setting up a template makes certain that you have Vignette-accurate data sets to send the PFP instance you are testing on startup - positive controls are important!
--  Making new post requests for each test case lets you maintain those tests if you do encounter a bug
+-  Making new post requests for each test case helps immensely with debugging
    - Saving a `POST` request that causes a bug lets you document it, but also lets you have it saved to come back to and verify our fix works when the bug fix gets implemented
    - Setting up separate case requests lets you easily share your input conditions or the entire post request itself to the team for verifying and fixing the bug
    - Most importantly, this setup lets you easily duplicate your bugged `Post` request and test it against the other pipeline instances with just one URL change
