@@ -8,7 +8,7 @@ The first step to testing in the cloud is making sure you have access to the pla
 
 If the request fails and you do not have access, reach out to Display lab administrator and request them to add you to displaylab-dev@umich.edu Mcommunity group.
 
-## Postman
+## Postman Auth Setup
 To send post requests for the pipeline to process, we use a program called Postman. You can use either the Postman program found [here](https://www.postman.com/downloads/), or create an account and use the browser version [here](https://web.postman.co/home). 
 
 1. Once postman is installed and you have a Google Cloud collection set up, open google chrome and install the [postman interceptor plugin](https://chrome.google.com/webstore/detail/postman-interceptor/aicmkgpgakddgnaphhhpliifpcfhicfo)
