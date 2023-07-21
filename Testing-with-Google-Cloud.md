@@ -15,14 +15,6 @@ To send post requests for the pipeline to process, we use a program called Postm
 2. Open the postman desktop app, at the bottom there is a satellite icon called capture requests. Click it.
 3. Go to `via interceptor` and enable capture requests, alternatively you can capture request from the google chrome postman plugin.
 4. Again at the bottom of the postman desktop app you should see a cookie icon. Click on the icon and select the sync cookies add "google.com" and 
-
-        https://pfp.test.app.med.umich.edu/, 
-        https://pfp.lab.app.med.umich.edu/,
-        https://pfp.prod.app.med.umich.edu/
-        
-  and click sync cookies
-
-5. In Postman, open a new post request. Make sure you are sending a `GET` request to one of the following URLs, and check to see that the request succeeds.
 ```ruby
 https://pfp.test.app.med.umich.edu/
 ```
@@ -32,11 +24,18 @@ https://pfp.lab.app.med.umich.edu/
 ```ruby
 https://pfp.prod.app.med.umich.edu/
 ```
+  and click sync cookies
+
+5. In Postman, open a new post request. Make sure you are sending a `GET` request to one of the URLs listed above, and check to see that the request succeeds.
 
 6. Make a new post request template for Google Cloud testing [(see here)](https://github.com/Display-Lab/precision-feedback-pipeline/wiki/Postman-Testing-Workflow). For the cloud API, we send our `POST` requests to the following URLs:
-```http
+```ruby
 https://pfp.test.app.med.umich.edu/createprecisionfeedback
-https://pfp.lab.app.med.umich.edu/createprecisionfeedback, 
+```
+```ruby
+https://pfp.lab.app.med.umich.edu/createprecisionfeedback
+```
+```ruby
 https://pfp.prod.app.med.umich.edu/createprecisionfeedback
 ```
 7. Save your template, duplicate it, and modify the body data for testing whatever data sets you choose.
