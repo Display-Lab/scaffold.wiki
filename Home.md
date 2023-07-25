@@ -6,7 +6,7 @@ If this is your first time, start with the [Postman Workflow Wiki](https://githu
  *** 
 
 ## Getting Started 
-If you are testing a certain instance for the first time, check out the following wiki pages. use whichever seems appropriate for you, but keep in mind these are still in development as we get more workflows documented.
+If you are testing a certain instance for the first time, check out the following wiki pages. Use whichever page seems appropriate for you, but keep in mind these are still in development as we get more workflows documented.
 
 - Local testing folks should check out the platform-specific wikis to learn how to set up the PFP on your machine:
   - Windows users, check out [this page](https://github.com/Display-Lab/precision-feedback-pipeline/wiki/Testing-Local-Windows-Pipeline)
