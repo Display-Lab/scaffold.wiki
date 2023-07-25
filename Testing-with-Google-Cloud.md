@@ -14,7 +14,7 @@ To send post requests for the pipeline to process, we use a program called Postm
 1. Once postman is installed and you have a Google Cloud collection set up, open google chrome and install the [postman interceptor plugin](https://chrome.google.com/webstore/detail/postman-interceptor/aicmkgpgakddgnaphhhpliifpcfhicfo)
 2. Open the postman desktop app, at the bottom there is a satellite icon called capture requests. Click it.
 3. Go to `via interceptor` and enable capture requests, alternatively you can capture request from the google chrome postman plugin.
-4. Again at the bottom of the postman desktop app you should see a cookie icon. Click on the icon and select the sync cookies add "google.com" and 
+4. Again at the bottom of the postman desktop app you should see a cookie icon. Click on the icon and select the sync cookies option. Add "google.com" and 
 ```ruby
 https://pfp.test.app.med.umich.edu/
 ```
@@ -24,7 +24,7 @@ https://pfp.lab.app.med.umich.edu/
 ```ruby
 https://pfp.prod.app.med.umich.edu/
 ```
-  and click sync cookies
+  to the domains whitelist, and click sync cookies.
 
 5. In Postman, open a new post request. Make sure you are sending a `GET` request to one of the URLs listed above, and check to see that the request succeeds.
 
