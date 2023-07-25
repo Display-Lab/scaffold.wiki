@@ -1,5 +1,7 @@
 # Welcome to the precision-feedback-pipeline wiki!
 
+This collection of wiki pages will walk you through how to test the PFP API.
+
 If this is your first time, start with the [Postman Workflow Wiki](https://github.com/Display-Lab/precision-feedback-pipeline/wiki/Postman-Testing-Workflow) to learn how to get your Postman set up to send post requests.
  *** 
 Why use Postman this way? There are a couple huge benefits:
