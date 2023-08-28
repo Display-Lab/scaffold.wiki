@@ -4,17 +4,35 @@ First, we need to install python locally. Open up [python V 3.10.12](https://www
 
 We now need to verify `pip` was installed with your python download. Use the `where pip` command to verify that Python can find pip in its program files. This should return a local filepath if successful.
 
+This may require changing directory, and can also involve using alternate commands:
+```bash
+python3 -m where pip
+```
+
 ## Installing Poetry
 Now, we need to install poetry. We can use pip to do this:
-1. Enter `pip install poetry` in your command line. Make sure this is successful.
+1. Enter `pip install poetry` in your command line. Make sure this is successful. If you have difficulties, try using:
+```bash
+python3 -m pip install poetry
+```
+
 2. Next, install the poetry dependencies by entering `poetry install`
 
 ## Downloading pipeline (local copy)
 Now, we need to download the codebase from github and store it locally.
-
+### Method 1: Manual Download
 1. Go to the [precision feedback pipeline repo](https://github.com/Display-Lab/precision-feedback-pipeline/tree/main), then hit the green code menu (looks like `<> Code v`) and download the whole repo as a zip file. 
 2. Extract the zip file's contents in a place you can remember (or copy/paste somewhere). 
 *!! Know where you are dropping it, you will need that filepath going forward !!*
+### Method 2: Git Clone
+1. Change directory to where you intend to download the local repo copy. This can be somewhere like `/usr/local/.../Code/`:
+```zsh
+cd /path/to/working/directory/
+```
+2. Now it's time to clone the repo. Use the code below to clone the repo, note that whatever directory your terminal is in will be where it is cloned:
+```zsh
+git clone  https://github.com/Display-Lab/precision-feedback-pipeline/tree/main
+```
 
 ## Running a PFP instance locally
 This checklist will help you run a local copy of the pipeline on your machine.
