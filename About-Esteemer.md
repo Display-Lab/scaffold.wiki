@@ -1,6 +1,6 @@
 # On Esteemer
 **Objective:**  
-Outline a modularized functional model of HOW esteemer will accomplish ranking acceptable candidates.  
+Outline a modularized functional model of *HOW* esteemer will accomplish ranking acceptable candidates.  
 
 **Why:**  
 Currently only gap sizes are being used to rank candidates, and adding additional moderators has proven difficult with the current codebase. 
@@ -10,20 +10,20 @@ A modularized, restructured technical model of Esteemer that focuses on separati
 
 ## The Candidate Dataframe Model
 ### Why use the candidate_df dataframe model?
-**Advantages:** By collating and leverging one dataframe throughout Esteemer (as opposed to a RDF graph), we can accomplish several goals:
+**Advantages:** By collating and leveraging one dataframe throughout Esteemer (as opposed to a RDF graph), we can accomplish several goals:
 1) Increased Modularity
-  - With this strategy, we seperate all of the pre-processing steps that are necessary to enable Esteemer to do what it does without them necessarily needing to be contained within esteemer.py
-  - This brings all the benefits of modualrized code, like unit testing ease and increased concision and clarity for developers  
+  - With this strategy, we separate all of the pre-processing steps that are necessary to enable Esteemer to do what it does without them necessarily needing to be contained within esteemer.py
+  - This brings all the benefits of modular code, like unit testing ease and increased concision and clarity for developers  
     
 2) Unit Testability
-  - Using a dataframe allows for human-generated test inputs to esteemer.py's consituent elements to be both written and more readily understood as tables vs nodes in a graph
+  - Using a dataframe allows for human-generated test inputs to esteemer.py's constituent elements to be both written and more readily understood as tables vs nodes in a graph
   - Using one persistent df allows for unit testing of the sub-processes that make up esteemer by comparing dataframe input/output expectations 
   - Regression testing of esteemer functional units is easily done (with or without automation)  
 
-3) Elimination of dependance on SPO notation  
+3) Elimination of dependence on (S,P,O) notation  
 
 4) Leveraging pandas to its full extent  
-    - Pandas is a powerful tool for dataframe calculations and manipulations, with easy to understand syntax for developers vs. graph operations
+- Pandas is a powerful tool for dataframe calculations and manipulations, with easy to understand syntax for developers vs. graph operations
 
 **Disadvantages:**    
 - Rewrite of extant codebase is likely, especially for functions like esteemer.score() and parts of get_selected_message() (which prepares selected message for pictoralist use)
@@ -32,9 +32,9 @@ A modularized, restructured technical model of Esteemer that focuses on separati
 
 ### The candidate_df Dataframe
 
-The generic candidate_df dataframe has the following shape:
-**Generic format**  candidate_df =  
-|Candidate |Message Template        |Measure|Comparator                 |Gap Size| Trend|Measure Recency|Message Recency|Message Recieved Count|Template Preference|
+The generic candidate_df dataframe has the following shape:  
+**Generic format**  
+|Candidate |Message Template        |Measure|Comparator                 |Gap Size| Trend|Measure Recency|Message Recency|Message Received Count|Template Preference|
 |--|--|--|--|--|--|--|--|--|--|
 |Candidate 1 IRI|Candidate Message Template 1| Measure 1| Comparator 1| Gap 1| Trend 1| Msr Rec 1| Msg Rec 1| Msg Rec # 1|Pref 1|
 |...|...|...|...|...|...|...|...|...|...|
@@ -42,9 +42,9 @@ The generic candidate_df dataframe has the following shape:
 
 ---
 
-Below is a synthetic example candidate_df dataframe which correlates to vignette expectations for Persona 'Alice' (for the measure PONV05 only)
-    - Feedback generation month is 2023-12-01
-    - History contains the following:
+Below is a synthetic example candidate_df dataframe which correlates to vignette expectations for Persona 'Alice' (for the measure PONV05 only)  
+    - Feedback generation month is 2023-12-01  
+    - History contains the following:  
 ```json
     "History": {
       "2023-11-01": {
@@ -56,7 +56,7 @@ Below is a synthetic example candidate_df dataframe which correlates to vignette
     },
 ```
 
-|Candidate|Message Template|Measure|Comparator|Gap Size|Trend|Measure Recency|Message Recency|Message Recieved Count|Template Preference|
+|Candidate|Message Template|Measure|Comparator|Gap Size|Trend|Measure Recency|Message Recency|Message Received Count|Template Preference|
 |--|--|--|--|--|--|--|--|--|--|
 |[Some IRI]|no_longer_top_performer|PONV05|90th percentile benchmark|5|-6|0|0|0|10|
 |[Some IRI]|not_top_performer|PONV05|90th percentile benchmark|5|-6|0|0|0|-15|
@@ -69,7 +69,7 @@ Below is a synthetic example candidate_df dataframe which correlates to vignette
 ## Step 1: Candidate Processing
 Leverging mostly extant code with minimal adaptations, we can use the RDF graph to create the initial portion of candidate_df, containing all acceptable candidates, their comparators, message template names, and measures via URI references on the RDF graph. After this initial processing, candidate_df will have an expected output of:
 
-**Generic format**  candidate_df =  
+**Generic format**  
 |Candidate |Message Template        |Measure|Comparator                 |
 |--|--|--|--|
 |Candidate 1 IRI|Candidate Message Template 1| Measure 1| Comparator 1|
@@ -78,7 +78,7 @@ Leverging mostly extant code with minimal adaptations, we can use the RDF graph 
 
 
 
-**Example: Alice PONV05**  candidate_df =  
+**Example: Alice PONV05**    
 |Candidate |Message Template        |Measure|Comparator                 |
 |--|--|--|--|
 |[Some IRI]|no_longer_top_performer |PONV05 |90th percentile benchmark  |
@@ -89,11 +89,11 @@ Leverging mostly extant code with minimal adaptations, we can use the RDF graph 
 
 
 ## Step 2: Data Component Processing
-Again, here we can rework the current code being used to access data available in the RDF graph to build out the data component of the dataframe, using bitstomach annoations from process_spek for instance.
+Again, here we can rework the current code being used to access data available in the RDF graph to build out the data component of the dataframe, using bitstomach annotations from process_spek for instance.
 
 After data processing has been done, ALL acceptable candidates will have an entry in candidate_df, and the business rules on selection criteria can be run across the final dataframe based on the message template name (which correlates to rules the team may make about particular causal pathways). More on this in step 5.
 
-**Generic format**  candidate_df =  
+**Generic format**    
 |Candidate |Message Template        |Measure|Comparator                 |Gap Size| Trend|
 |--|--|--|--|--|--|
 |Candidate 1 IRI|Candidate Message Template 1| Measure 1| Comparator 1| Gap 1| Trend 1|
@@ -102,7 +102,7 @@ After data processing has been done, ALL acceptable candidates will have an entr
 
 
 
-**Example: Alice PONV05**  candidate_df =  
+**Example: Alice PONV05**    
 |Candidate|Message Template|Measure|Comparator|Gap Size|Trend|
 |--|--|--|--|--|--|
 |[Some IRI]|no_longer_top_performer|PONV05|90th percentile benchmark|5|-6|
@@ -132,8 +132,8 @@ Using pandas, the datetime of the month for which feedback is being generated (c
 
 After Step 3, candidate_df should have the shape below:
 
-**Generic format**  candidate_df =  
-|Candidate |Message Template        |Measure|Comparator                 |Gap Size| Trend|Measure Recency|Message Recency|Message Recieved Count|
+**Generic format**    
+|Candidate |Message Template        |Measure|Comparator                 |Gap Size| Trend|Measure Recency|Message Recency|Message Received Count|
 |--|--|--|--|--|--|--|--|--|
 |Candidate 1 IRI|Candidate Message Template 1| Measure 1| Comparator 1| Gap 1| Trend 1| Msr Rec 1| Msg Rec 1| Msg Rec # 1|
 |...|...|...|...|...|...|...|...|...|
@@ -141,8 +141,8 @@ After Step 3, candidate_df should have the shape below:
 
 
 
-**Example: Alice PONV05**  candidate_df =  
-|Candidate|Message Template|Measure|Comparator|Gap Size|Trend|Measure Recency|Message Recency|Message Recieved Count|
+**Example: Alice PONV05**    
+|Candidate|Message Template|Measure|Comparator|Gap Size|Trend|Measure Recency|Message Recency|Message Received Count|
 |--|--|--|--|--|--|--|--|--|
 |[Some IRI]|no_longer_top_performer|PONV05|90th percentile benchmark|5|-6|0|0|0|
 |[Some IRI]|not_top_performer|PONV05|90th percentile benchmark|5|-6|0|0|0|
@@ -205,10 +205,10 @@ pathway_template_relations = {
 }
 ```
 
-However we aim to accomplish the result, the results should be an expanded MPM broken down by message templates, and preferences broken down by templates. This can be donw programmatically to lower the amount of manual maintenance, or could be done by hand and used as raw inputs to the preference processing function. Regardless of origin, these dataframes can then add the preference values for an individual to candidate_df, resulting in:
+However we aim to accomplish the result, the results should be an expanded MPM broken down by message templates, and preferences broken down by templates. This can be done programmatically to lower the amount of manual maintenance, or could be done by hand and used as raw inputs to the preference processing function. Regardless of origin, these dataframes can then add the preference values for an individual to candidate_df, resulting in:
 
-**Generic format**  candidate_df =  
-|Candidate |Message Template        |Measure|Comparator                 |Gap Size| Trend|Measure Recency|Message Recency|Message Recieved Count|Template Preference|
+**Generic format**    
+|Candidate |Message Template        |Measure|Comparator                 |Gap Size| Trend|Measure Recency|Message Recency|Message Received Count|Template Preference|
 |--|--|--|--|--|--|--|--|--|--|
 |Candidate 1 IRI|Candidate Message Template 1| Measure 1| Comparator 1| Gap 1| Trend 1| Msr Rec 1| Msg Rec 1| Msg Rec # 1|Pref 1|
 |...|...|...|...|...|...|...|...|...|...|
@@ -216,8 +216,8 @@ However we aim to accomplish the result, the results should be an expanded MPM b
 
 
 
-**Example: Alice PONV05**  candidate_df =  
-|Candidate|Message Template|Measure|Comparator|Gap Size|Trend|Measure Recency|Message Recency|Message Recieved Count|Template Preference|
+**Example: Alice PONV05**    
+|Candidate|Message Template|Measure|Comparator|Gap Size|Trend|Measure Recency|Message Recency|Message Received Count|Template Preference|
 |--|--|--|--|--|--|--|--|--|--|
 |[Some IRI]|no_longer_top_performer|PONV05|90th percentile benchmark|5|-6|0|0|0|10|
 |[Some IRI]|not_top_performer|PONV05|90th percentile benchmark|5|-6|0|0|0|-15|
@@ -237,10 +237,10 @@ $$\text{Achievement or loss recency, } t_{\text{event}}$$
 
 $$\text{Feedback history, } t_{\text{measure}}, t_{\text{message}}, \text{ and } N_{\text{received}}$$  
 
-$$\text{Individual feedack preferences, } F_{\text{pref}}$$  
+$$\text{Individual feedback preferences, } F_{\text{pref}}$$  
 
 
-The overall algortihm can be represented as:  
+The overall algorithm can be represented as:  
 
 $$F_{\text{pref}} \Biggl[ C_{\text{data}} \biggl( \Bigl( X_s \| \Delta_{\text{performance}}  \| \Bigr) + \Bigl( X_{gs} \| G_{\text{performance}} \| \Bigr) \biggr) \\
     + \\
@@ -259,7 +259,7 @@ That said, we can now talk about a proposed mechanism for implementing the ranki
 Steps 1-4 have set us up with some crucial ingredients, which contain all of the variables needed to do some esteeming. They are:
 
 ### candidate_df
-|Candidate |Message Template        |Measure|Comparator                 |Gap Size| Trend|Measure Recency|Message Recency|Message Recieved Count|Template Preference|
+|Candidate |Message Template        |Measure|Comparator                 |Gap Size| Trend|Measure Recency|Message Recency|Message Received Count|Template Preference|
 |--|--|--|--|--|--|--|--|--|--|
 |Candidate 1 IRI|Candidate Message Template 1| Measure 1| Comparator 1| Gap 1| Trend 1| Msr Rec 1| Msg Rec 1| Msg Rec # 1|Pref 1|
 |...|...|...|...|...|...|...|...|...|...|
