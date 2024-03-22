@@ -4,7 +4,7 @@ The first step to testing in the cloud is making sure you have access to the pla
 
 - [PFP Testing]( https://pfp.test.app.med.umich.edu/)
 - [PFP Lab]( https://pfp.lab.app.med.umich.edu/)		
-- [PFP Production](https://pfp.prod.app.med.umich.edu/)
+- [PFP Production](https://pfp.app.med.umich.edu/)
 
 If the request fails and you do not have access, reach out to Display lab administrator and request them to add you to displaylab-dev@umich.edu Mcommunity group.
 
