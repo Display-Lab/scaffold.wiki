@@ -36,7 +36,7 @@ https://pfp.test.app.med.umich.edu/createprecisionfeedback
 https://pfp.lab.app.med.umich.edu/createprecisionfeedback
 ```
 ```ruby
-https://pfp.prod.app.med.umich.edu/createprecisionfeedback
+https://pfp.app.med.umich.edu/createprecisionfeedback
 ```
 7. Save your template, duplicate it, and modify the body data for testing whatever data sets you choose.
 
