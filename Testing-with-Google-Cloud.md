@@ -22,7 +22,7 @@ https://pfp.test.app.med.umich.edu/
 https://pfp.lab.app.med.umich.edu/
 ```
 ```ruby
-https://pfp.prod.app.med.umich.edu/
+https://pfp.app.med.umich.edu/
 ```
   to the domains whitelist, and click sync cookies.
 
