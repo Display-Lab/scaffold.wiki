@@ -15,3 +15,31 @@ The base graph is loaded and instantiated from a list of artifacts found at loca
 
 The app uses the _rdflib_ library for graph operations, _pandas_ for data manipulation, and _FastAPI_ for the web API.
 
+
+# Future state
+
+```mermaid
+graph LR;
+
+    subgraph detect[detect perf. features]
+        direction TB
+        D[Data prep]
+        --> B[Signal Detection]
+    end
+
+    subgraph produce[produce message]
+    direction TB
+    CT[Acceptable Candidate</br>Message Generation]
+    --> E[Message Selection]
+    end 
+
+    subgraph pipeline
+        detect
+        --> produce
+    end
+
+W[Web API] --> detect
+CLI --> detect
+produce --> R[Message Rendering]
+
+```
