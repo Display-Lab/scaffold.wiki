@@ -44,18 +44,18 @@ graph TB;
 
     subgraph Web[Web API]
         W["performance</br>info (json)"]
-        process
+        P2
         R["rendered</br>message (json)"]
     end
     
     subgraph ETL
         DI["performance</br>record(s)"]
-        transform 
+        P1 
         DO["message</br>record(s)"]
     end
 
-transform --uses--> pipeline 
-process --uses--> pipeline
+P1["process"] --uses--> pipeline 
+P2["process"] --uses--> pipeline
 
     subgraph detect["extract perf. features"]
         direction TB
