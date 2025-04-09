@@ -76,3 +76,9 @@ P2["process"] --uses--> pipeline
 
 
 ```
+
+# Provisionary model of feedback 
+
+>> does not reference Scaffold-specific entities such as _Candidate_, _SignalDetector_, or any ranking algorithm
+
+![Precision feedback domain model](https://github.com/user-attachments/assets/ccc627c9-2b40-480e-b63f-4881da38bf74)
