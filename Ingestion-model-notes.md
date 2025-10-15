@@ -1,4 +1,51 @@
-```
+## What are groups
+
+In the FHIR Measure resource, groups are used to structure and categorize different parts of a quality measure, while populations define the specific sets of individuals or events needed for calculation within a group. A single Measure can contain multiple groups to define different rates or aspects of measurement. 
+
+### Groups
+A group is a top-level container that holds a set of criteria for a specific area of measurement. Measures with multiple rates, such as different calculations for different clinical scenarios, will define multiple groups to hold the relevant populations for each rate. 
+
+A group's definition typically includes:
+* **A unique ID (linkId):** A unique identifier for the group, which allows linking the results in a MeasureReport back to the correct group in the Measure definition.
+* **Scoring method:** The type of score to be calculated, such as proportion, ratio, cohort, or continuous-variable.
+* **Subject:** The basis for the group's calculation, such as a Patient or an Encounter.
+* **Populations:** The specific populations used to define the measure logic.
+* **Stratifiers:** Optional criteria to subdivide the measure's populations for more detailed analysis. 
+
+### Populations
+Within a group, populations are the specific sets of criteria used to calculate the measure. The logic for each population is defined by a Clinical Quality Language (CQL) or FHIRPath expression that references a Library resource. 
+
+A population's definition includes:
+
+* **A unique ID (linkId):** A unique identifier for the population within its group.
+* **Population type (code):** This specifies the role of the population in the calculation, such as:
+  * **initial-population:** The set of all individuals or cases that meet the basic criteria for being considered for the measure.
+  * **denominator:** A subset of the initial-population that meets specific conditions for the measure's calculation.
+  * **numerator:** A subset of the denominator that represents successful performance of the measure.
+  * **denominator-exclusion:** Individuals removed from the denominator due to specific criteria.
+  * **denominator-exception:** Individuals removed from the denominator before inclusion in the numerator, under specific circumstances.
+  * **measure-population:** The main population for continuous-variable or cohort measures. 
+
+### Example: Breast Cancer Screening
+Imagine a quality measure for breast cancer screening. 
+
+Measure Group: A group would be defined for the overall breast cancer screening rate.
+* Scoring: proportion.
+* Subject: Patient.
+* Populations within the group:
+* initial-population: All women.
+* denominator: Women aged 35 or older (a subset of the initial population).
+* numerator: Women aged 35 or older who had breast cancer screenings in the past year (a subset of the denominator). 
+
+Calculation and reporting: When the measure is evaluated against a clinical dataset, the results are stored in a MeasureReport resource. 
+
+This Measure Report includes the following: 
+* The group information.
+* A section for each population in the group, including a count of individuals that met the criteria.
+* Based on these population counts, the overall proportion score is calculated. For instance, if 50 women are in the denominator and 25 are in the numerator, the result is a 50% score. 
+
+## Examples with multiple groups
+
 Multiple groups are used in a FHIR Measure when a single measure needs to compute and report on
 several different rates or aspects of care. A common use case is when the measurement criteria, or
 the population being measured, changes based on a specific characteristic, such as age or condition.
