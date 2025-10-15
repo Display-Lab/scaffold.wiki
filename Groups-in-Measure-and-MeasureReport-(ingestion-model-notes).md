@@ -2,7 +2,7 @@
 
 In the FHIR Measure resource, groups are used to structure and categorize different parts of a quality measure, while populations define the specific sets of individuals or events needed for calculation within a group. A single Measure can contain multiple groups to define different rates or aspects of measurement. 
 
-**In a Measure Report, the groups defined by the Measure will be reported on individually. For each group, the details defined by the measure (scoring, population counts, measureScore, etc.) can be reported on. 
+> **In a Measure Report, the groups defined by the Measure will be reported on individually. For each group, the details defined by the Measure (_scoring_, _population_ counts, etc.) can be reported on in the Measure Report. Each group will also have a reported measureScore in the Measure Report as _group.measureScore_**
 
 ### Groups
 A group is a top-level container that holds a set of criteria for a specific area of measurement. Measures with multiple rates, such as different calculations for different clinical scenarios, will define multiple groups to hold the relevant populations for each rate. 
