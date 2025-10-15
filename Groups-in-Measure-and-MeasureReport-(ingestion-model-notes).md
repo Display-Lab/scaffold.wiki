@@ -2,6 +2,8 @@
 
 In the FHIR Measure resource, groups are used to structure and categorize different parts of a quality measure, while populations define the specific sets of individuals or events needed for calculation within a group. A single Measure can contain multiple groups to define different rates or aspects of measurement. 
 
+**In a Measure Report, the groups defined by the Measure will be reported on individually. For each group, the details defined by the measure (scoring, population counts, measureScore, etc.) can be reported on. 
+
 ### Groups
 A group is a top-level container that holds a set of criteria for a specific area of measurement. Measures with multiple rates, such as different calculations for different clinical scenarios, will define multiple groups to hold the relevant populations for each rate. 
 
@@ -155,5 +157,30 @@ This structure defines a single, unified Measure that produces a single MeasureR
 It is important to distinguish between using multiple groups and using stratifiers.
 Multiple Groups: Used for fundamentally different measure calculations or different population cohorts, each with its own set of numerators and denominators.
 Stratifiers: Used to break down the results of a single measure group by a characteristic such as age, gender, or race. The calculation method is the same, but the score is reported for each sub-segment. 
+
+## Reporting the score in a single-group MeasureReport
+For a MeasureReport based on a Measure with a single group, the score is reported in the measureScore element, which is located inside the single group element.
+ 
+The score is not reported at the top level of the MeasureReport resource. The FHIR specification is clear that MeasureReport.group must correspond directly to the structure defined in the Measure resource. This design ensures that the measure report structure remains consistent, regardless of whether a measure has one or many groups. 
+
+### Do you have to have a group element?
+Yes, you must include a group element in the MeasureReport, even if there is only one. The FHIR specification states that a MeasureReport "SHALL have a group element corresponding to each group element defined in the Measure being reported". The MeasureReport is simply reflecting the structure of the measure definition it is reporting on. 
+
+### Typical name for a single group
+For a single-group measure, the group.linkId (the computer-friendly identifier) and the group.code (the human-friendly identifier) are often straightforward and descriptive. 
+
+A common approach for naming a single group is to use a simple identifier that represents the overall intent of the measure.
+Examples for group.linkId:
+overall* -score
+* summary-rate
+* main-group
+* measure-score
+
+**Examples for group.code:**
+A group.code is a CodeableConcept and should contain one or more meaningful codes and text. Some example texts could be:
+* "Overall Measure Score"
+* "Summary Population"
+* "Main Performance Rate"
+
 
 
